@@ -4,7 +4,7 @@
  * while the shared store says closed; opening triggers a fresh snapshot read.
  */
 import { useEffect, useState } from 'react'
-import type { BillingSnapshot } from '@deepseek-ai/dsh-api-remotes/client'
+import type { BillingSnapshot } from '@deepseek-ai/dsh-usage-billing/types'
 import { IconCloseOutline16 } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { InjectFace, PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots'
 import type { createBillingStore } from './stores.ts'

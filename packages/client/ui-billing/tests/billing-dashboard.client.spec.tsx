@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
-import type { BillingSnapshot } from '@deepseek-ai/dsh-api-remotes/client'
+import type { BillingSnapshot } from '@deepseek-ai/dsh-usage-billing/types'
 import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
 import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
 import { BillingDashboard, type BillingDashboardProps } from '../src/client/BillingDashboard.tsx'

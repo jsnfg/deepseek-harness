@@ -10,7 +10,7 @@ import { apply, inject, NS } from '../src/client/index.ts'
 import { BillingDashboard } from '../src/client/BillingDashboard.tsx'
 import { BillingTrigger } from '../src/client/BillingTrigger.tsx'
 import type { BillingDashboardInjected } from '../src/client/BillingDashboard.tsx'
-import type { BillingSnapshot } from '@deepseek-ai/dsh-api-remotes/client'
+import type { BillingSnapshot } from '@deepseek-ai/dsh-usage-billing/types'
 
 usePinnedBrowserLanguages('zh-CN')
 afterEach(cleanup)
@@ -37,14 +37,15 @@ async function bench() {
   const locale = new LocaleRuntime(ctx)
   ctx.provide('locale', locale)
   class RemoteService extends Service {
+    $mount = vi.fn(async () => () => {})
     constructor(serviceCtx: Context) {
       super(serviceCtx, 'remote')
     }
   }
-  new RemoteService(ctx)
+  const remote = new RemoteService(ctx)
   const snapshot = vi.fn<() => Promise<SnapshotResult>>().mockResolvedValue({ ok: true, value: SNAPSHOT })
   ctx.provide('remote.usageBilling', { snapshot })
-  return { ctx, slots: ctx.get('slots') as SlotRegistry, snapshot }
+  return { ctx, remote, slots: ctx.get('slots') as SlotRegistry, snapshot }
 }
 
 /** Declare the two host-owned list slots this plugin registers into. */
@@ -60,7 +61,15 @@ function declare(slots: SlotRegistry): () => void {
 
 describe('ui-billing browser plugin', () => {
   it('declares only the services used by the billing Remote contribution', () => {
-    expect(inject).toEqual(['slots', 'locale', 'remote', 'remote.usageBilling'])
+    expect(inject).toEqual(['slots', 'locale', 'remote'])
+  })
+
+  it('mounts the usageBilling Remote contribution on apply', async () => {
+    const b = await bench()
+    declare(b.slots)
+    await b.ctx.plugin({ inject: [...inject], apply }).await()
+    expect(b.remote.$mount).toHaveBeenCalledOnce()
+    await b.ctx.fiber.dispose()
   })
 
   it('registers the trigger and panel without reading the Remote eagerly', async () => {
