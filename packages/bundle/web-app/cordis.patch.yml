@@ -94,6 +94,11 @@
     - id: plugin-inventory
       name: '@deepseek-ai/dsh-host-plugin-inventory'
 
+    # Live DeepSeek pricing plus cross-session usage/billing Remote for the
+    # web dashboard. Fetches the docs pricing page; falls back to built-in rates.
+    - id: usage-billing
+      name: '@deepseek-ai/dsh-usage-billing'
+
     # The API gateway: the transport-agnostic dispatch face every client shape
     # shares. The base layer's agent-default-model service owns the default model.
     - id: api-gateway
@@ -272,6 +277,11 @@
 
     - id: ui-trajectory
       name: '@deepseek-ai/dsh-client-ui-trajectory'
+
+    # Usage & billing dashboard: a sidebar footer trigger plus an overlay panel
+    # over the usage-billing Remote.
+    - id: ui-billing
+      name: '@deepseek-ai/dsh-client-ui-billing'
 
 # ── the agent plane moves behind agent presets ─────────────────────────────
 #

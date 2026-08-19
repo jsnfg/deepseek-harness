@@ -1,0 +1,66 @@
+/** Copy dictionaries for the usage-and-billing dashboard. */
+
+/** Simplified Chinese dictionary and key source of truth. */
+export const zh = {
+  title: '用量与计费',
+  open: '打开用量与计费仪表盘',
+  close: '关闭',
+  loading: '正在加载…',
+  error: '暂时无法读取用量。',
+  retry: '重试',
+  empty: '暂无用量记录。',
+  totalCost: '总费用',
+  totalRequests: '请求数',
+  cacheHitRate: '缓存命中率',
+  inputTokens: '输入 tokens',
+  outputTokens: '输出 tokens',
+  model: '模型',
+  requests: '请求数',
+  cost: '费用（¥）',
+  pricingSource: '价格来源',
+  sourceLive: '实时',
+  sourceFallback: '内置默认',
+  fetchedAt: '更新时间',
+  tokenBreakdown: 'Token 用量（按角色）',
+  category: '类别',
+  tokensColumn: 'tokens',
+  userTokens: 'USER',
+  assistantTokens: 'ASSISTANT',
+  toolTokens: 'TOOL',
+  totalTokens: '总计',
+  modelBilling: '各模型计费',
+} satisfies Record<string, string>
+
+/** Dashboard locale key union. */
+export type BillingKey = keyof typeof zh
+
+/** English dictionary checked against the Chinese key set. */
+export const en = {
+  title: 'Usage & billing',
+  open: 'Open usage & billing dashboard',
+  close: 'Close',
+  loading: 'Loading…',
+  error: 'Usage is temporarily unavailable.',
+  retry: 'Retry',
+  empty: 'No usage recorded yet.',
+  totalCost: 'Total cost',
+  totalRequests: 'Requests',
+  cacheHitRate: 'Cache hit rate',
+  inputTokens: 'Input tokens',
+  outputTokens: 'Output tokens',
+  model: 'Model',
+  requests: 'Requests',
+  cost: 'Cost (¥)',
+  pricingSource: 'Pricing source',
+  sourceLive: 'Live',
+  sourceFallback: 'Fallback',
+  fetchedAt: 'Updated',
+  tokenBreakdown: 'Token usage by role',
+  category: 'Category',
+  tokensColumn: 'tokens',
+  userTokens: 'USER',
+  assistantTokens: 'ASSISTANT',
+  toolTokens: 'TOOL',
+  totalTokens: 'Total',
+  modelBilling: 'Billing by model',
+} satisfies Record<BillingKey, string>
